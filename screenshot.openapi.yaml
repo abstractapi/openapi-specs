@@ -294,14 +294,3 @@ components:
                 type: array
                 items:
                   type: string
-x-openItems:
-- The exact error `code`/`message` strings for 422 (quota), 429 (rate limit) and
-  500 (server error) are unconfirmed; only the error envelope shape is modeled, not
-  the literal strings, which need verification against production.
-- Nullability of response fields is moot here because the 200 response is raw image
-  bytes (no JSON fields), but the success Content-Type set (image/jpeg, image/png)
-  and any other formats or headers returned in production need confirmation.
-- CORS support is unknown.
-- The marketing page lists GIF output and raw-HTML input, which the API docs do NOT
-  document; confirm with the backend whether `export_format=gif` and an HTML/raw-input
-  parameter exist before adding them.

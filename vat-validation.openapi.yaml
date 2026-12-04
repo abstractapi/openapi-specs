@@ -22,26 +22,6 @@ servers:
 security:
 - ApiKeyQuery: []
 - BearerAuth: []
-x-openItems:
-- The exact code and message strings for the 422 (quota reached / insufficient credits),
-  429 (rate limit) and 500 (server error) responses are unconfirmed. The error
-  envelope shape is modeled from the documented 400/401 examples, but the literal
-  code and message values for these statuses are not verified against production.
-- Which response fields can truly return null is assumed generously per the
-  nullability convention and needs production confirmation. Specifically, this
-  spec marks VatCalculation.amount_excluding_vat, amount_including_vat, vat_amount
-  and vat_rate as nullable, and VatCategory.rate and category as nullable; these
-  assumptions need backend confirmation.
-- Whether VatValidation.company and VatValidation.country can be null on a valid
-  VAT lookup (and which of their sub-fields can be null) is assumed and needs
-  production confirmation.
-- The calculate and categories docs label the monetary/rate fields
-  (amount_excluding_vat, amount_including_vat, vat_amount, vat_rate, and
-  VatCategory.rate) as Float, but the documented JSON examples return them as
-  quoted strings (e.g. '175.00', '0.190', '0.070'). They are modeled as
-  type:string to match the actual wire format; the Float-vs-string discrepancy
-  needs backend confirmation.
-- CORS support is unknown and needs confirmation.
 paths:
   /validate:
     get:
